@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Learn Code </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS VARIABLES (The Theme) --- */
+        :root {
+            --primary-dark: #0a192f; /* Deep Dark Blue */
+            --secondary-dark: #112240; /* Slightly lighter blue for cards */
+            --accent-yellow: #ffd700; /* Golden Yellow */
+            --accent-hover: #e6c200;
+            --text-light: #ccd6f6;
+            --text-gray: #8892b0;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .section-title .highlight {
+            color: var(--accent-yellow);
+            border-bottom: 2px solid var(--accent-yellow);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--accent-yellow);
+            color: var(--primary-dark);
+            font-weight: 600;
+            border-radius: 5px;
+            transition: var(--transition);
+            border: 2px solid var(--accent-yellow);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--accent-yellow);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--accent-yellow);
+            border: 2px solid var(--accent-yellow);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent-yellow);
+            color: var(--primary-dark);
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(10, 25, 47, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span { color: var(--accent-yellow); }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--accent-yellow); }
+
+        .mobile-menu-btn {
+            display: none;
+            color: var(--accent-yellow);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Abstract Background Shapes */
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--accent-yellow);
+            opacity: 0.1;
+            z-index: 0;
+        }
+        .circle-1 { width: 300px; height: 300px; top: -50px; left: -50px; }
+        .circle-2 { width: 500px; height: 500px; bottom: -100px; right: -100px; background: #0056b3; opacity: 0.2; }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .hero-content h1 span {
+            color: var(--accent-yellow);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* --- FEATURES (Cloud & Code) --- */
+        #features {
+            padding: 100px 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background-color: var(--secondary-dark);
+            padding: 40px;
+            border-radius: 10px;
+            transition: var(--transition);
+            border-top: 3px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-top-color: var(--accent-yellow);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--accent-yellow);
+            display: block;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+
+        .feature-card p {
+            color: var(--text-gray);
+        }
+
+        /* --- COURSES --- */
+        #courses {
+            padding: 100px 0;
+            background-color: var(--primary-dark);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .course-card {
+            background-color: var(--secondary-dark);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .course-card:hover { transform: scale(1.02); }
+
+        .course-image {
+            height: 200px;
+            width: 100%;
+            background: linear-gradient(45deg, #112240, #0a192f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-yellow);
+            font-size: 3rem;
+        }
+
+        .course-content {
+            padding: 25px;
+        }
+
+        .course-tag {
+            font-size: 0.8rem;
+            color: var(--accent-yellow);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .course-title {
+            color: var(--white);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 15px;
+        }
+
+        /* --- CONTACT / FOOTER --- */
+        footer {
+            background-color: #050f1e;
+            padding: 60px 0 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand p {
+            color: var(--text-gray);
+            margin-top: 20px;
+            max-width: 300px;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: var(--text-gray);
+            transition: 0.3s;
+        }
+
+        .footer-col ul li a:hover { color: var(--accent-yellow); }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* --- MEDIA QUERIES --- */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; right: 0; background-color: var(--secondary-dark); width: 100%; text-align: center; padding: 20px 0; }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .footer-content { grid-template-columns: 1fr; text-align: center; }
+            .footer-brand p { margin: 20px auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <span>&lt;/&gt;</span> Open Learn Code Academy
+                </a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#hero" onclick="closeMenu()">Home</a></li>
+                    <li><a href="#features" onclick="closeMenu()">Why Learn</a></li>
+                    <li><a href="#courses" onclick="closeMenu()">Courses</a></li>
+                    <li><a href="#contact" class="btn" style="padding: 8px 20px; margin-left: 10px;">Enroll Now</a></li>
+                </ul>
+                <div class="mobile-menu-btn" onclick="toggleMenu()">
+                    &#9776;
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="bg-circle circle-1"></div>
+        <div class="bg-circle circle-2"></div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <h1>Master <span>Code</span> & <span>Cloud</span><br> for the Future</h1>
+                <p>Open Learn Code Academy provides free and premium resources to dive deep into software development, DevOps, and Cloud Architecture. Start your journey from zero to hero.</p>
+                <div class="hero-buttons">
+                    <a href="#courses" class="btn">Explore Courses</a>
+                    <a href="#features" class="btn-outline" style="color: var(--accent-yellow); border-color: var(--accent-yellow);">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose <span class="highlight">Open Learn</span>?</h2>
+                <p>We bridge the gap between theoretical knowledge and real-world application.</p>
+            </div>
+
+            <div class="features-grid">
+                <!-- Feature 1: Coding -->
+                <div class="feature-card">
+                    <span class="icon">&#128187;</span> <!-- Laptop Icon -->
+                    <h3>Deep Dive Coding</h3>
+                    <p>Learn Python, JavaScript, Go, and C++ from scratch. Our curriculum focuses on clean code, algorithms, and building scalable applications.</p>
+                </div>
+
+                <!-- Feature 2: Cloud Computing -->
+                <div class="feature-card">
+                    <span class="icon">&#9023;</span> <!-- Cloud Icon -->
+                    <h3>Cloud Architecture</h3>
+                    <p>Master AWS, Azure, and Google Cloud. Learn to deploy, manage, and scale infrastructure using industry-standard tools and practices.</p>
+                </div>
+
+                <!-- Feature 3: DevOps -->
+                <div class="feature-card">
+                    <span class="icon">&#9025;</span> <!-- Cog/DevOps Icon -->
+                    <h3>DevOps & CI/CD</h3>
+                    <p>Automate your workflow with Docker, Kubernetes, and GitHub Actions. Become the glue that holds modern tech teams together.</p>
+                </div>
+
+                <!-- Feature 4: Open Source -->
+                <div class="feature-card">
+                    <span class="icon">&#128105;</span> <!-- Heart/Community Icon -->
+                    <h3>Open Source Culture</h3>
+                    <p>We believe in the power of community. Contribute to projects, collaborate with peers, and learn by doing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses">
+        <div class="container">
+            <div class="section-title">
+                <h2>Popular <span class="highlight">Learning Paths</span></h2>
+            </div>
+
+            <div class="courses-grid">
+                <!-- Course 1 -->
+                <div class="course-card">
+                    <div class="course-image" style="background: linear-gradient(45deg, #0a192f, #1e3a5f);">&#10024;</div>
+                    <div class="course-content">
+                        <span class="course-tag">Backend Development</span>
+                        <h3 class="course-title">Node.js & Microservices Masterclass</h3>
+                        <p>Build robust backend APIs and understand the architecture of modern web applications.</p>
+                        <div class="course-meta">
+                            <span>&#128100; 450 Students</span>
+                            <span>&#128338; Intermediate</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="course-card">
+                    <div class="course-image" style="background: linear-gradient(45deg, #0a192f, #1a1530);">&#9023;</div>
+                    <div class="course-content">
+                        <span class="course-tag">Cloud Computing</span>
+                        <h3 class="course-title">AWS Solutions Architect</h3>
+                        <p>Complete guide to passing the AWS SAA-C03 exam. Deploy scalable systems on the leading cloud platform.</p>
+                        <div class="course-meta">
+                            <span>&#128100; 320 Students</span>
+                            <span>&#128338; Advanced</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="course-card">
+                    <div class="course-image" style="background: linear-gradient(45deg, #0a192f, #2f1e2e);">&#10022;</div>
+                    <div class="course-content">
+                        <span class="course-tag">DevOps</span>
+                        <h3 class="course-title">Docker & Kubernetes Fundamentals</h3>
+                        <p>Containerize applications and manage cloud-native environments efficiently.</p>
+                        <div class="course-meta">
+                            <span>&#128100; 280 Students</span>
+                            <span>&#128338; All Levels</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="logo" style="font-size: 1.8rem;">
+                        <span>&lt;/&gt;</span> Open Learn Code Academy
+                    </a>
+                    <p>Empowering the next generation of developers and cloud engineers through accessible, high-quality education.</p>
+                    <p style="color: var(--accent-yellow); margin-top: 20px;">&#9742; support@openlearn.edu</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#features">About Us</a></li>
+                        <li><a href="#courses">Courses</a></li>
+                        <li><a href="#">Community</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                        <li><a href="#">Blogs</a></li>
+                        <li><a href="#">GitHub</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                &copy; 2023 Open Learn Code Academy. All Rights Reserved. Building the future, one commit at a time.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Functionality -->
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Close menu when a link is clicked (Mobile)
+        function closeMenu() {
+            const navLinks = document.getElementById('navLinks');
+            if (navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+            }
+        }
+
+        // Smooth Scroll for Anchor Links (Older browser compatibility fix)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Navbar Background Change on Scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.background = "rgba(10, 25, 47, 1)";
+                header.style.boxShadow = "0 2px 10px rgba(0,0,0,0.5)";
+            } else {
+                header.style.background = "rgba(10, 25, 47, 0.95)";
+                header.style.boxShadow = "none";
+            }
+        });
+    </script>
+</body>
+</html>
